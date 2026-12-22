@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoMaster CRM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span>🔧</span><div><strong>AutoMaster</strong><small>CRM v3</small></div></div>
+      <nav>
+        <button class="nav-btn active" data-page="dashboard">Дашборд</button>
+        <button class="nav-btn" data-page="orders">Заказы</button>
+        <button class="nav-btn" data-page="customers">Клиенты</button>
+      </nav>
+    </aside>
+    <main class="content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Дашборд</h1>
+          <p id="page-description">Управление автосервисом AutoMaster.</p>
+        </div>
+      </header>
+
+      <section id="dashboard-page" class="page active">
+        <div class="cards" id="dashboard-cards"></div>
+        <div class="card full">
+          <h2>Последние заказы</h2>
+          <div id="orders-preview"></div>
+        </div>
+      </section>
+
+      <section id="orders-page" class="page">
+        <div class="card">
+          <h2>Заказы</h2>
+          <button class="btn" id="new-order-btn">Новый заказ</button>
+          <div id="orders-list"></div>
+        </div>
+      </section>
+
+      <section id="customers-page" class="page">
+        <div class="card">
+          <h2>Клиенты</h2>
+          <div id="customers-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="modal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3>Новый заказ</h3>
+      <div class="form-grid">
+        <label>Клиент<input id="new-order-client" type="text" placeholder="Имя клиента"></label>
+        <label>Телефон<input id="new-order-phone" type="text" placeholder="Телефон"></label>
+        <label>Авто<input id="new-order-car" type="text" placeholder="Марка / модель"></label>
+        <label>Номер<input id="new-order-plate" type="text" placeholder="Гос. номер"></label>
+        <label>Услуга<textarea id="new-order-service" placeholder="Описание работ"></textarea></label>
+        <label>Сумма<input id="new-order-price" type="number" placeholder="Цена"></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="cancel-order">Отмена</button>
+        <button class="btn btn-primary" id="save-order">Сохранить</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
